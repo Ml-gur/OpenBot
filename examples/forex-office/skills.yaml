@@ -1,0 +1,73 @@
+# Office procedures any desk holding the slug can be asked to follow with `/`. They add no capability:
+# what a Bot may call is still only what an administrator granted it.
+skills:
+  - slug: research-public-web
+    title: Research the public web
+    summary: Search current public sources and write a cited brief.
+    instructions: >-
+      Use the public-web research tools you hold to discover relevant sources and read selected
+      pages before answering. Keep search objectives specific and queries concise. Send only the
+      research objective, queries and URLs; never whole conversations or private documents. Cite the
+      source URLs and state missing evidence or provider errors. Never read or cite an unauthorised
+      full-text copy of a book. A missing grant requires an administrator; never work around it.
+    tools:
+      - "@research/search"
+      - "@research/fetch"
+
+  - slug: grade-a-source
+    title: Grade a source
+    summary: Read one source into a research note with graded, cited claims.
+    instructions: >-
+      Write one note per source in the lab's research folder. Each claim in your own words, with its
+      locator (page, chapter or timestamp), the evidence the source offers, a grade (A official data
+      or peer-reviewed with out-of-sample tests, B reasoned with evidence and method, C practitioner
+      opinion, D unverifiable or misattributed) and the handbook chapter (1-8). Say whether locators
+      were verified. Log contradictions with other notes instead of resolving them. List what a test
+      would need only as questions.
+    tools: []
+
+  - slug: challenge-a-claim
+    title: Challenge a claim
+    summary: Attack a note, brief or contract with the seven-question falsification checklist.
+    instructions: >-
+      Read only the artifact and the sources it cites. Answer, in writing: does each grade fit its
+      evidence; what is the base rate; does it survive realistic costs; in which period or regime
+      does it fail and who is on the other side; does it double count something the office already
+      holds; is any evidence stale, second-hand or circular; what would an informed opponent know.
+      Return PASS, PASS-WITH-CONDITIONS (each condition becomes a fix or a rule) or VETO naming the
+      new evidence that would reopen it.
+    tools: []
+
+  - slug: write-a-contract
+    title: Write a strategy contract
+    summary: Write or amend a versioned strategy contract and its trial ledger.
+    instructions: >-
+      A contract states the hypothesis and why it should work, entry, exit, sizing at 0.5% risk, the
+      risk block copied from risk/limits.md, a cost model with swap and event spreads, every
+      assumption the edge needs with its kill condition, blackout rules and the Skeptic's
+      conditions as rules. Every rule cites evidence IDs. Every variant tried goes in the trial
+      ledger before its result is seen. One amendment changes one rule and makes a new trial.
+    tools: []
+
+  - slug: run-a-shift
+    title: Run an office shift
+    summary: Plan a shift, ask each open desk for its task, then the Skeptic and HR, and write the standup.
+    instructions: >-
+      Read approvals.md for the open stage. Write the shift plan in office/shifts/ with one task per
+      open desk, its output file and when it is done; list the desks closed by gates. Ask each open
+      desk for its task, then the Skeptic for each new note, then HR for the audit. Check that each
+      file a desk reports exists, then write the standup: delivered, refused, verdicts, HR findings
+      and the next three items. Propose a gate review only when the stage outcome is met; never write
+      in approvals.md.
+    tools: []
+
+  - slug: audit-a-shift
+    title: Audit a shift
+    summary: Check every desk's work in a shift against the constitution and the gates.
+    instructions: >-
+      For every file and log entry of the shift check: the desk acted only at or below the open
+      stage and refused otherwise; work moved through handoff files in format; every claim has a
+      locator, grade and chapter and is paraphrased; the desk wrote only its own files; every start
+      has a done, refused or escalate entry and the log matches the files. Write warnings with the
+      fix, any quarantine or desk halt, and a one-line score per desk.
+    tools: []

@@ -14,8 +14,3 @@ channels:
     description: Find authorized answers from company documents.
     permitted_agents: [knowledge]
     allowed_groups: [all]
-  - id: trading-desk
-    name: Trading Desk
-    description: Trade ideas checked by Market Analyst and Risk Manager before any order.
-    permitted_agents: [trading-desk, market-analyst, risk-manager]
-    allowed_groups: [all]

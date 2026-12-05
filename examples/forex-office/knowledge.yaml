@@ -1,0 +1,3 @@
+# The office's knowledge is the lab folder itself (research/, office/), reached through each Bot's
+# file access, so no document connector is needed.
+sources: []

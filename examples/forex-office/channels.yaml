@@ -1,0 +1,27 @@
+# One floor where every desk reports, and one lane per part of the chain.
+channels:
+  - id: office-floor
+    name: Office Floor
+    description: Shift plans, standups and every desk's report, in chain order.
+    permitted_agents: [chief-of-staff, news-desk, price-analyst, fundamentals-analyst, macro-analyst, skeptic, strategy-desk, quant-research, backtest-desk, breaker, risk-portfolio, execution-desk, assumption-monitor, autopsy, hr-compliance]
+    allowed_groups: [all]
+  - id: research-bench
+    name: Research Bench
+    description: Intake, the three analysts and the Skeptic (open from stage 1).
+    permitted_agents: [chief-of-staff, news-desk, price-analyst, fundamentals-analyst, macro-analyst, skeptic]
+    allowed_groups: [all]
+  - id: strategy-and-validation
+    name: Strategy and Validation
+    description: Contracts, variants, backtests and the Breaker gate (open from stages 3 and 4).
+    permitted_agents: [strategy-desk, quant-research, backtest-desk, breaker, skeptic]
+    allowed_groups: [all]
+  - id: risk-and-execution
+    name: Risk and Execution
+    description: Limits, exposure, execution records, assumption breaches and autopsies (open from stages 4 and 5).
+    permitted_agents: [risk-portfolio, execution-desk, assumption-monitor, autopsy]
+    allowed_groups: [all]
+  - id: governance
+    name: Governance
+    description: HR and Compliance audits, scorecards and escalations to the person.
+    permitted_agents: [hr-compliance, chief-of-staff]
+    allowed_groups: [all]
