@@ -62,6 +62,32 @@ A coworker whose stage is not yet approved in `approvals.md` refuses work and na
    provider (`model.yaml`, or `BOT_PROVIDER`), so for real independence register the Skeptic as a
    `remote-ag-ui` Bot on another provider's endpoint before stage 3.
 
+## Running it on this Windows machine
+
+OpenBot's server, computers and supervisor run as containers, so the machine needs a container
+engine first. Either:
+
+- **OpenBot Desktop** (Windows x64 installer): installs Podman and the personal edition for you.
+  The personal edition has no **Bots it can ask**, so the chain above needs the team edition.
+- **The team edition from this checkout**: WSL 2 with Ubuntu, Docker Engine inside it, Bun and
+  Node, as `docs/development.md` (Windows section) describes. Then, from the clone inside WSL:
+  `cp .env.example .env`, set `TENANT_PACKAGE_DIR=../examples/forex-office` and
+  `BOT_HANDOFF_MAX_PER_RUN=6`, connect CopilotKit Intelligence (`npx --yes copilotkit@latest login`
+  and the steps after it), add the model key (`ANTHROPIC_API_KEY` with `BOT_PROVIDER=anthropic`, or
+  `OPENAI_API_KEY`), and run `bash scripts/start.sh`. The app is at http://127.0.0.1:3010.
+
+The sign-ins and the model key are the person's to enter.
+
+## MetaTrader 5 (read-only)
+
+The lab has a read-only MetaTrader 5 bridge, `office/tools/mt5_mcp_server.py` (described in the lab's
+`office/mt5-bridge.md`). It shows account type, symbol specs (spread, swap, contract size), quotes and
+bars, and refuses every trading call. Give it to the three analysts and the Skeptic, as a custom MCP
+app (it must be served over https with `MT5_BRIDGE_KEY` set, since OpenBot refuses plain-http and
+internal addresses), or from each Bot's computer, which reaches the host as `host.docker.internal`.
+**No coworker gets an order tool**: the lab's Execution service, deterministic code behind its risk
+limits, is the only thing that will ever place an order, from stage 7.
+
 ## Watching the office work
 
 Open **Office Floor** and ask the Chief of Staff to run a shift. Each desk answers in its own name
